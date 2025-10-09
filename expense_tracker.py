@@ -97,7 +97,7 @@ class ExpenseTrackerApp:
         input_frame.columnconfigure(5, weight=1)
         
         # Amount field
-        ttk.Label(input_frame, text="Amount ($):").grid(row=0, column=0, padx=(0, 5), sticky=tk.W)
+        ttk.Label(input_frame, text="Amount (₹):").grid(row=0, column=0, padx=(0, 5), sticky=tk.W)
         self.amount_var = tk.StringVar()
         amount_entry = ttk.Entry(input_frame, textvariable=self.amount_var, width=15)
         amount_entry.grid(row=0, column=1, padx=(0, 20), sticky=(tk.W, tk.E))
@@ -140,7 +140,7 @@ class ExpenseTrackerApp:
         
         # Define column headings
         self.expense_tree.heading('ID', text='ID')
-        self.expense_tree.heading('Amount', text='Amount ($)')
+        self.expense_tree.heading('Amount', text='Amount (₹)')
         self.expense_tree.heading('Category', text='Category')
         self.expense_tree.heading('Date', text='Date')
         
@@ -178,7 +178,7 @@ class ExpenseTrackerApp:
         self.status_frame = ttk.Frame(parent, relief=tk.SUNKEN)
         self.status_frame.grid(row=4, column=0, sticky=(tk.W, tk.E))
         
-        self.status_label = ttk.Label(self.status_frame, text="Total Expenses: $0.00")
+        self.status_label = ttk.Label(self.status_frame, text="Total Expenses: ₹0.00")
         self.status_label.grid(row=0, column=0, padx=5, pady=2)
     
     def add_expense(self):
@@ -257,7 +257,7 @@ class ExpenseTrackerApp:
         
         # Update total in status bar
         total = self.db.get_total_expenses()
-        self.status_label.config(text=f"Total Expenses: ${total:.2f}")
+        self.status_label.config(text=f"Total Expenses: ₹{total:.2f}")
     
     def show_summary(self):
         """Show summary window with charts"""
@@ -297,12 +297,12 @@ class ExpenseTrackerApp:
             ax2.bar(months, amounts, color='steelblue', alpha=0.7)
             ax2.set_title('Expenses by Month', fontsize=14, fontweight='bold')
             ax2.set_xlabel('Month', fontweight='bold')
-            ax2.set_ylabel('Amount ($)', fontweight='bold')
+            ax2.set_ylabel('Amount (₹)', fontweight='bold')
             ax2.tick_params(axis='x', rotation=45)
             
             # Add value labels on bars
             for i, (month, amount) in enumerate(zip(months, amounts)):
-                ax2.text(i, amount, f'${amount:.0f}', ha='center', va='bottom')
+                ax2.text(i, amount, f'₹{amount:.0f}', ha='center', va='bottom')
         
         fig.tight_layout()
         

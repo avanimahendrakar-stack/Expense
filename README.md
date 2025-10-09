@@ -42,7 +42,7 @@ python expense_tracker.py
 
 ### Adding an Expense
 
-1. Enter the **Amount** in dollars (e.g., 45.99)
+1. Enter the **Amount** in rupees (e.g., 45.99)
 2. Select a **Category** from the dropdown menu
 3. Edit the **Date** if needed (defaults to today, format: YYYY-MM-DD)
 4. Click **➕ Add Expense** button
