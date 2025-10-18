@@ -24,6 +24,10 @@ A complete Python desktop application for tracking personal expenses with data v
 
 All dependencies are already installed in this Replit environment.
 
+### Repository
+
+This project is mirrored on GitHub: [`avanimahendrakar-stack/Expense`](https://github.com/avanimahendrakar-stack/Expense)
+
 ### Running the Application
 
 1. Click the **Run** button at the top of Replit
